@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mishaal Mustazhar — AI/ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --dg:#0A3323;
+  --dg2:#0D4A30;
+  --mg:#839958;
+  --be:#F7F4D5;
+  --rb:#D3968C;
+  --rb2:#C4725F;
+  --tl:#105666;
+  --tl2:#0D4455;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--be);
+  color:var(--dg);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+#pond{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.4;}
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0;}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(0.5);}15%{opacity:0.8;}85%{opacity:0.5;}100%{opacity:0;transform:translateY(-140px) scale(1.3);}}
+
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+/* ══════════════════════════
+   HERO — dark green panel
+══════════════════════════ */
+.hero{
+  background:var(--dg);
+  border-radius:0 0 32px 32px;
+  padding:3.5rem 2.5rem 3rem;
+  margin:0 -1.5rem 0;
+  position:relative;
+  overflow:hidden;
+  animation:up 0.6s 0.05s both;
+}
+
+/* animated bg rings inside hero */
+.hero-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(247,244,213,0.07);pointer-events:none;
+  animation:ringPulse 5s ease-in-out infinite alternate;
+}
+.hero-ring:nth-child(1){width:340px;height:340px;top:-120px;right:-80px;animation-delay:0s;}
+.hero-ring:nth-child(2){width:220px;height:220px;top:-60px;right:-20px;animation-delay:1s;}
+.hero-ring:nth-child(3){width:500px;height:500px;bottom:-200px;left:-120px;border-color:rgba(211,150,140,0.07);animation-delay:2s;}
+@keyframes ringPulse{from{transform:scale(1);}to{transform:scale(1.06);}}
+
+/* rosy accent blob */
+.hero-blob{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(211,150,140,0.22),transparent 70%);
+  bottom:-40px;left:40px;pointer-events:none;
+  animation:blobDrift 7s ease-in-out infinite alternate;
+}
+@keyframes blobDrift{from{transform:translate(0,0);}to{transform:translate(20px,-15px);}}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(247,244,213,0.5);margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow-pips{display:flex;gap:5px;}
+.pip{width:7px;height:7px;border-radius:50%;}
+.pip:nth-child(1){background:var(--mg);}
+.pip:nth-child(2){background:var(--rb);}
+.pip:nth-child(3){background:rgba(247,244,213,0.4);}
+
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(56px,10vw,88px);
+  font-weight:300;line-height:0.9;letter-spacing:-0.025em;
+  margin-bottom:2rem;
+}
+.hero-name .first{color:var(--be);display:block;}
+.hero-name .last{color:transparent;-webkit-text-stroke:1.5px var(--rb);display:block;font-style:italic;}
+
+.hero-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+.hero-bio{font-size:13.5px;color:rgba(247,244,213,0.72);line-height:1.85;max-width:380px;}
+.hero-bio strong{color:var(--rb);font-weight:700;}
+
+.hero-chips{display:flex;flex-direction:column;gap:7px;align-items:flex-end;}
+.chip{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.07em;padding:8px 15px;border-radius:20px;white-space:nowrap;transition:transform 0.2s;}
+.chip:hover{transform:translateY(-1px);}
+.chip-a{background:rgba(247,244,213,0.1);border:1px solid rgba(247,244,213,0.2);color:var(--be);}
+.chip-b{background:rgba(211,150,140,0.2);border:1px solid rgba(211,150,140,0.4);color:var(--rb);}
+.dot{width:6px;height:6px;border-radius:50%;background:#5CCCA0;box-shadow:0 0 6px #5CCCA0;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* ══════════════════════════
+   META STRIP — teal bg
+══════════════════════════ */
+.meta-strip{
+  background:var(--tl);
+  margin:0 -1.5rem;
+  padding:0.9rem 2.5rem;
+  display:flex;gap:2rem;flex-wrap:wrap;
+  animation:up 0.5s 0.15s both;
+}
+.meta-item{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:rgba(247,244,213,0.75);letter-spacing:0.04em;}
+.meta-item i{color:var(--rb);font-size:14px;}
+
+/* ══════════════════════════
+   FOCUS TAGS
+══════════════════════════ */
+.focus-row{display:flex;gap:8px;padding:1.8rem 0 1.2rem;flex-wrap:wrap;animation:up 0.5s 0.2s both;border-bottom:1px solid rgba(10,51,35,0.1);}
+.ftag{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:20px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;
+  font-weight:500;transition:all 0.22s;cursor:default;
+}
+.ftag:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.12);}
+.ftag.a{background:var(--dg);color:var(--be);}
+.ftag.b{background:var(--tl);color:var(--be);}
+.ftag.c{background:var(--rb);color:#fff;}
+.ftag.d{background:var(--mg);color:var(--dg);}
+.ftag i{font-size:13px;}
+
+/* ══════════════════════════
+   SECTION HEADERS
+══════════════════════════ */
+.sec{padding:2.4rem 0;border-bottom:1px solid rgba(10,51,35,0.1);animation:up 0.5s ease both;}
+.sec:nth-of-type(1){animation-delay:0.22s;}
+.sec:nth-of-type(2){animation-delay:0.27s;}
+.sec:nth-of-type(3){animation-delay:0.32s;}
+.sec:nth-of-type(4){animation-delay:0.37s;}
+.sec:nth-of-type(5){animation-delay:0.42s;}
+@keyframes up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+.sec-title{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;
+  margin-bottom:1.6rem;
+}
+.sec-title-dot{width:8px;height:8px;border-radius:50%;}
+.sec-title span{color:rgba(10,51,35,0.45);}
+
+/* ══════════════════════════
+   SKILLS — horizontal scroll pills
+══════════════════════════ */
+.skill-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.sk{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  padding:7px 15px;border-radius:20px;
+  transition:all 0.22s;cursor:default;font-weight:500;
+}
+.sk.core{background:var(--dg);color:var(--be);border:2px solid var(--dg);}
+.sk.core:hover{background:var(--dg2);transform:translateY(-2px);box-shadow:0 6px 14px rgba(10,51,35,0.25);}
+.sk.sec2{background:transparent;color:var(--tl);border:1.5px solid var(--tl);}
+.sk.sec2:hover{background:var(--tl);color:var(--be);transform:translateY(-2px);}
+
+/* ══════════════════════════
+   BENTO PROJECT GRID
+══════════════════════════ */
+.bento{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto;
+  gap:10px;
+}
+/* featured = full width */
+.bento-wide{grid-column:1/-1;}
+
+.pcard{
+  background:var(--dg);
+  border-radius:16px;
+  padding:1.5rem 1.6rem;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+  min-height:160px;
+}
+.pcard::after{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(211,150,140,0.12),transparent 65%);
+  bottom:-120px;right:-80px;pointer-events:none;
+  transition:transform 0.5s;
+}
+.pcard:hover::after{transform:scale(1.3);}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,51,35,0.25);}
+.pcard.active{background:#0D4A30;}
+
+/* teal variant */
+.pcard.tl{background:var(--tl);}
+.pcard.tl::after{background:radial-gradient(circle,rgba(131,153,88,0.15),transparent 65%);}
+.pcard.tl:hover{box-shadow:0 12px 28px rgba(16,86,102,0.25);}
+
+/* rosy variant */
+.pcard.rb{background:var(--rb2);}
+.pcard.rb::after{background:radial-gradient(circle,rgba(247,244,213,0.12),transparent 65%);}
+.pcard.rb:hover{box-shadow:0 12px 28px rgba(196,114,95,0.3);}
+
+/* beige variant */
+.pcard.be{background:var(--be);border:1.5px solid rgba(10,51,35,0.12);}
+.pcard.be .ptitle{color:var(--dg);}
+.pcard.be .psummary{color:rgba(10,51,35,0.65);}
+.pcard.be::after{background:radial-gradient(circle,rgba(10,51,35,0.05),transparent 65%);}
+.pcard.be:hover{box-shadow:0 8px 20px rgba(10,51,35,0.12);}
+
+.pfeat{
+  position:absolute;top:14px;right:14px;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;
+  background:rgba(247,244,213,0.15);color:rgba(247,244,213,0.8);
+  padding:3px 9px;border-radius:10px;border:1px solid rgba(247,244,213,0.2);
+}
+.pcard.rb .pfeat,.pcard.be .pfeat{background:rgba(10,51,35,0.1);color:var(--dg);border-color:rgba(10,51,35,0.2);}
+
+.ptags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.ptag{
+  font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;
+  padding:3px 9px;border-radius:8px;font-weight:500;white-space:nowrap;
+}
+.ptag.light{background:rgba(247,244,213,0.15);color:rgba(247,244,213,0.85);border:1px solid rgba(247,244,213,0.2);}
+.ptag.dark{background:rgba(10,51,35,0.1);color:rgba(10,51,35,0.7);border:1px solid rgba(10,51,35,0.2);}
+.ptag.rb{background:rgba(211,150,140,0.25);color:#7A2A20;border:1px solid rgba(211,150,140,0.4);}
+.ptag.tl{background:rgba(16,86,102,0.15);color:var(--tl);border:1px solid rgba(16,86,102,0.3);}
+
+.ptitle{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--be);line-height:1.2;margin-bottom:8px;padding-right:65px;}
+.psummary{font-size:12.5px;color:rgba(247,244,213,0.68);line-height:1.75;}
+
+.pstats{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.pstat{
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  padding:3px 9px;border-radius:8px;letter-spacing:0.04em;
+  background:rgba(247,244,213,0.12);color:rgba(247,244,213,0.85);
+  border:1px solid rgba(247,244,213,0.18);
+}
+.pcard.rb .pstat,.pcard.be .pstat{background:rgba(10,51,35,0.08);color:var(--dg);border-color:rgba(10,51,35,0.15);}
+
+.expand-hint{
+  display:flex;align-items:center;gap:5px;
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  color:rgba(247,244,213,0.45);margin-top:10px;letter-spacing:0.07em;
+}
+.pcard.be .expand-hint{color:rgba(10,51,35,0.35);}
+.pcard.active .expand-hint{display:none;}
+
+.pdetail{display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(247,244,213,0.12);}
+.pcard.be .pdetail{border-top-color:rgba(10,51,35,0.1);}
+.pcard.active .pdetail{display:block;}
+.pbullets{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pbullets li{font-size:12px;color:rgba(247,244,213,0.72);line-height:1.8;padding-left:16px;position:relative;}
+.pcard.be .pbullets li{color:rgba(10,51,35,0.65);}
+.pbullets li::before{content:'›';position:absolute;left:0;color:var(--rb);font-size:15px;line-height:1.4;}
+.pcard.tl .pbullets li::before{color:var(--mg);}
+.ptechs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.ptech{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;
+  background:rgba(247,244,213,0.1);border:1px solid rgba(247,244,213,0.15);
+  border-radius:6px;color:rgba(247,244,213,0.6);letter-spacing:0.04em;
+}
+.pcard.be .ptech{background:rgba(10,51,35,0.07);border-color:rgba(10,51,35,0.12);color:rgba(10,51,35,0.5);}
+
+/* ══════════════════════════
+   EXPERIENCE — side-by-side
+══════════════════════════ */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:560px){.exp-grid{grid-template-columns:1fr;}.bento{grid-template-columns:1fr;}.bento-wide{grid-column:1;}}
+
+.ecard{
+  border-radius:16px;padding:1.4rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+.ecard:hover{transform:translateY(-3px);}
+.ecard.dark{background:var(--dg);color:var(--be);}
+.ecard.dark:hover{box-shadow:0 10px 24px rgba(10,51,35,0.25);}
+.ecard.rosycard{background:var(--rb);color:#fff;}
+.ecard.rosycard:hover{box-shadow:0 10px 24px rgba(211,150,140,0.35);}
+
+.ecard-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(247,244,213,0.1);pointer-events:none;
+}
+.ecard-ring:nth-child(1){width:140px;height:140px;bottom:-50px;right:-40px;}
+.ecard-ring:nth-child(2){width:80px;height:80px;bottom:-20px;right:-10px;}
+
+.erole{font-size:15px;font-weight:700;margin-bottom:3px;}
+.ecard.dark .erole{color:var(--be);}
+.ecard.rosycard .erole{color:#fff;}
+.edate{font-family:'IBM Plex Mono',monospace;font-size:9.5px;opacity:0.6;margin-bottom:6px;}
+.ecompany{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.07em;margin-bottom:8px;}
+.ecard.dark .ecompany{color:var(--mg);}
+.ecard.rosycard .ecompany{color:rgba(247,244,213,0.9);}
+.etags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.etag{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:8px;font-weight:500;}
+.etag.light{background:rgba(247,244,213,0.12);color:rgba(247,244,213,0.8);border:1px solid rgba(247,244,213,0.18);}
+.etag.rb{background:rgba(211,150,140,0.3);color:#5A1A10;border:1px solid rgba(211,150,140,0.5);}
+.edesc{font-size:12.5px;line-height:1.78;}
+.ecard.dark .edesc{color:rgba(247,244,213,0.65);}
+.ecard.rosycard .edesc{color:rgba(255,255,255,0.82);}
+
+/* ══════════════════════════
+   EDUCATION — banner style
+══════════════════════════ */
+.edu-banner{
+  background:var(--tl);
+  border-radius:16px;padding:1.6rem 1.8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+.edu-banner:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,86,102,0.25);}
+.edu-left .edu-deg{font-size:16px;font-weight:700;color:var(--be);}
+.edu-left .edu-school{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mg);letter-spacing:0.07em;margin:5px 0;}
+.edu-left .edu-note{font-size:12px;color:rgba(247,244,213,0.6);line-height:1.75;max-width:380px;}
+.edu-badge{
+  background:rgba(247,244,213,0.1);border:1px solid rgba(247,244,213,0.2);
+  border-radius:12px;padding:10px 16px;text-align:center;flex-shrink:0;
+}
+.edu-badge .ebyear{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--be);line-height:1;}
+.edu-badge .eblabel{font-family:'IBM Plex Mono',monospace;font-size:9px;color:rgba(247,244,213,0.5);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ══════════════════════════
+   CONTACT
+══════════════════════════ */
+.contact-row{display:flex;gap:10px;flex-wrap:wrap;}
+.cbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:20px;
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.07em;
+  transition:all 0.22s;cursor:pointer;text-decoration:none;border:none;
+}
+.cbtn.solid{background:var(--dg);color:var(--be);}
+.cbtn.solid:hover{background:var(--dg2);transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,51,35,0.25);}
+.cbtn.outline{background:transparent;border:1.5px solid var(--tl);color:var(--tl);}
+.cbtn.outline:hover{background:var(--tl);color:var(--be);transform:translateY(-2px);}
+.cbtn i{font-size:15px;}
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+.footer{
+  margin-top:2.5rem;
+  background:var(--dg);
+  border-radius:16px;
+  padding:1.2rem 1.8rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.footer-text{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(247,244,213,0.45);letter-spacing:0.12em;text-transform:uppercase;}
+.footer-right{display:flex;gap:8px;align-items:center;}
+.footer-leaf{width:16px;height:16px;background:var(--mg);border-radius:0 80% 0 80%;opacity:0.7;animation:leafSway 4s ease-in-out infinite alternate;}
+.footer-petal{width:12px;height:12px;background:var(--rb);border-radius:50% 0 50% 0;opacity:0.6;animation:leafSway 5s ease-in-out infinite alternate-reverse;}
+@keyframes leafSway{from{transform:rotate(-6deg);}to{transform:rotate(9deg);}}
+</style>
+</head>
+<body>
+
+<canvas id="pond"></canvas>
+<div class="particles" id="particles"></div>
+
+<div class="wrap">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-blob"></div>
+  <div class="eyebrow">
+    <div class="eyebrow-pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+    AI / ML Portfolio &nbsp;·&nbsp; 2026
+  </div>
+  <h1 class="hero-name">
+    <span class="first">Mishaal</span>
+    <span class="last">Mustazhar</span>
+  </h1>
+  <div class="hero-footer">
+    <p class="hero-bio">CS student at <strong>ITU Lahore</strong> — building deep learning systems from transformers to metric learning. Seeking to contribute to <strong>AI-driven</strong> learning at atomcamp.</p>
+    <div class="hero-chips">
+      <div class="chip chip-a"><span class="dot"></span>Open to internships</div>
+      <div class="chip chip-b">🏢 Applying · atomcamp</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ META STRIP ══ -->
+<div class="meta-strip">
+  <span class="meta-item">📍Lahore, Pakistan</span>
+  <span class="meta-item">✉mishaalmustazhar@gmail.com</span>
+  <span class="meta-item">📞+92 326 018 8950</span>
+</div>
+
+<!-- ══ FOCUS TAGS ══ -->
+<div class="focus-row">
+  <div class="ftag a">Deep Learning</div>
+  <div class="ftag b">NLP / Transformers</div>
+  <div class="ftag c">Computer Vision</div>
+  <div class="ftag d">Data Science</div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<div class="sec">
+  <div class="sec-title">
+    <div class="sec-title-dot" style="background:var(--dg)"></div>
+    <span>Technical Skills</span>
+  </div>
+  <div class="skill-grid">
+    <span class="sk core">PyTorch</span>
+    <span class="sk core">Python</span>
+    <span class="sk core">Hugging Face</span>
+    <span class="sk core">NumPy</span>
+    <span class="sk core">scikit-learn</span>
+    <span class="sk sec2">Pandas</span>
+    <span class="sk sec2">C++</span>
+    <span class="sk sec2">SQL / RDBMS</span>
+    <span class="sk sec2">Git</span>
+    <span class="sk sec2">Linux</span>
+    <span class="sk sec2">Kaggle</span>
+  </div>
+</div>
+
+<!-- ══ PROJECTS BENTO ══ -->
+<div class="sec">
+  <div class="sec-title">
+    <div class="sec-title-dot" style="background:var(--tl)"></div>
+    <span>AI / ML Projects &nbsp;—&nbsp; click to expand</span>
+  </div>
+  <div class="bento">
+
+    <!-- wide featured: dark green -->
+    <div class="pcard bento-wide" onclick="this.classList.toggle('active')">
+      <span class="pfeat">★ featured</span>
+      <div class="ptags">
+        <span class="ptag light">Deep Learning</span>
+        <span class="ptag light">NLP</span>
+        <span class="ptag light">Transformers</span>
+      </div>
+      <div class="ptitle">Domain-Specific Transformer for Question Answering</div>
+      <div class="psummary">Decoder-only transformer built entirely from scratch in PyTorch — trained on 300K+ Stack Overflow Q&amp;A pairs to generate technical programming answers.</div>
+      <div class="pstats">
+        <span class="pstat">300K+ samples</span>
+        <span class="pstat">top-k &amp; nucleus decoding</span>
+        <span class="pstat">BLEU evaluated</span>
+      </div>
+      <div class="expand-hint">▾ expand</div>
+      <div class="pdetail">
+        <ul class="pbullets">
+          <li>Token embeddings, sinusoidal positional encoding, masked multi-head self-attention, feedforward sublayers, residual connections, layer norm from scratch — Attention is All You Need.</li>
+          <li>Preprocessed 300K+ Stack Overflow Python Q&amp;A pairs: HTML stripping, Hugging Face AutoTokenizer, zero data leakage across splits.</li>
+          <li>CrossEntropyLoss + AdamW, CosineAnnealingLR, early stopping, best-checkpoint saving. Evaluated on perplexity and BLEU.</li>
+          <li>Inference script supports top-k and nucleus (top-p) decoding for fluent answer generation.</li>
+        </ul>
+        <div class="ptechs">
+          <span class="ptech">PyTorch</span><span class="ptech">Hugging Face</span><span class="ptech">AdamW</span><span class="ptech">BLEU</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- teal card -->
+    <div class="pcard tl" onclick="this.classList.toggle('active')">
+      <span class="pfeat">★ featured</span>
+      <div class="ptags">
+        <span class="ptag light">Deep Learning</span>
+        <span class="ptag light">CV</span>
+      </div>
+      <div class="ptitle">Metric Learning — Caltech-101</div>
+      <div class="psummary">ResNet-50 fine-tuned with contrastive + triplet loss. Recall@1 ≈ 0.75 via hard negative mining.</div>
+      <div class="pstats">
+        <span class="pstat">Recall@1 ≈ 0.75</span>
+      </div>
+      <div class="expand-hint">▾ expand</div>
+      <div class="pdetail">
+        <ul class="pbullets">
+          <li>Contrastive and triplet loss from scratch with online hard negative mining per batch.</li>
+          <li>Contrastive loss outperformed triplet baseline; analyzed embedding geometry to explain the gap.</li>
+          <li>Full Kaggle GPU workflow: dataset mounting, session management, cross-run import resolution.</li>
+        </ul>
+        <div class="ptechs"><span class="ptech">PyTorch</span><span class="ptech">ResNet-50</span><span class="ptech">Kaggle GPU</span></div>
+      </div>
+    </div>
+
+    <!-- rosy card -->
+    <div class="pcard rb" onclick="this.classList.toggle('active')">
+      <div class="ptags">
+        <span class="ptag dark">Classical ML</span>
+        <span class="ptag dark">CV</span>
+      </div>
+      <div class="ptitle">PCA Face Recognition</div>
+      <div class="psummary">Eigenface recognition from scratch — 86.67% accuracy on YALE Face Database.</div>
+      <div class="pstats">
+        <span class="pstat">86.67% accuracy</span>
+      </div>
+      <div class="expand-hint">▾ expand</div>
+      <div class="pdetail">
+        <ul class="pbullets">
+          <li>PCA via NumPy SVD — covariance, eigenfaces, ~10K px features → 7–9 components.</li>
+          <li>Reconstruction loss classifier; extended to expression recognition.</li>
+        </ul>
+        <div class="ptechs"><span class="ptech">NumPy</span><span class="ptech">SVD / PCA</span></div>
+      </div>
+    </div>
+
+    <!-- beige card -->
+    <div class="pcard be" onclick="this.classList.toggle('active')">
+      <div class="ptags">
+        <span class="ptag tl">Full Stack</span>
+        <span class="ptag tl">SQL</span>
+      </div>
+      <div class="ptitle">Task Management App</div>
+      <div class="psummary">Full-stack system with normalized schema, CRUD, session auth, RBAC.</div>
+      <div class="expand-hint">▾ expand</div>
+      <div class="pdetail">
+        <ul class="pbullets">
+          <li>Normalized schema; full CRUD, session auth, RBAC, SQL-backed persistence.</li>
+          <li>Concurrent updates with transaction management and constraint enforcement.</li>
+        </ul>
+        <div class="ptechs"><span class="ptech">SQL</span><span class="ptech">RDBMS</span><span class="ptech">RBAC</span></div>
+      </div>
+    </div>
+
+    <!-- dark green narrow -->
+    <div class="pcard bento-wide" style="min-height:auto;" onclick="this.classList.toggle('active')">
+      <div class="ptags">
+        <span class="ptag light">Systems</span>
+        <span class="ptag light">C++</span>
+      </div>
+      <div class="ptitle" style="font-size:18px;">File System Implementation (OS)</div>
+      <div class="psummary">Functional file system in C++ — inodes, bitmap free-block management, directory tree navigation.</div>
+      <div class="expand-hint">▾ expand</div>
+      <div class="pdetail">
+        <ul class="pbullets">
+          <li>Create, delete, read, write with directory navigation and inode-based tracking.</li>
+          <li>Contiguous and linked allocation, bitmap free-block management, in-memory directory trees.</li>
+        </ul>
+        <div class="ptechs"><span class="ptech">C++</span><span class="ptech">Inodes</span><span class="ptech">Bitmap</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ EXPERIENCE ══ -->
+<div class="sec">
+  <div class="sec-title">
+    <div class="sec-title-dot" style="background:var(--rb)"></div>
+    <span>Experience</span>
+  </div>
+  <div class="exp-grid">
+
+    <div class="ecard rosycard">
+      <div class="ecard-ring"></div>
+      <div class="ecard-ring"></div>
+      <div class="erole">Partnerships &amp; Tech Lead</div>
+      <div class="edate">Aug 2025 – Present · 10 mos</div>
+      <div class="ecompany">The Pixl Initiative · Lahore</div>
+      <div class="etags">
+        <span class="etag rb">Leadership</span>
+        <span class="etag rb">Tech Infra</span>
+        <span class="etag rb">Partnerships</span>
+      </div>
+      <div class="edesc">Owns Pixl's external relationships — sponsors, venues, outreach — while running the full technical infrastructure. Both the handshake and the backend.</div>
+    </div>
+
+    <div class="ecard dark">
+      <div class="ecard-ring"></div>
+      <div class="ecard-ring"></div>
+      <div class="erole">Junior Researcher</div>
+      <div class="edate">Mar 2026 – May 2026</div>
+      <div class="ecompany">Enlatics · Lahore, Pakistan</div>
+      <div class="etags">
+        <span class="etag light">Internship</span>
+        <span class="etag light">Applied AI</span>
+      </div>
+      <div class="edesc">Research internship contributing to applied AI and data initiatives.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="sec">
+  <div class="sec-title">
+    <div class="sec-title-dot" style="background:var(--mg)"></div>
+    <span>Education</span>
+  </div>
+  <div class="edu-banner">
+    <div class="edu-left">
+      <div class="edu-deg">Bachelor of Science in Computer Science</div>
+      <div class="edu-school">Information Technology University · Lahore</div>
+      <div class="edu-note">Machine Learning · Deep Learning · Reinforcement Learning · Data Science · Algorithms · OS · Computer Architecture</div>
+    </div>
+    <div class="edu-badge">
+      <div class="ebyear">ITU</div>
+      <div class="eblabel">Lahore · 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="sec" style="border-bottom:none;">
+  <div class="sec-title">
+    <div class="sec-title-dot" style="background:var(--tl)"></div>
+    <span>Contact</span>
+  </div>
+  <div class="contact-row">
+    <a class="cbtn solid" href="mailto:mishaalmustazhar@gmail.com">✉ Email me</a>
+    <button class="cbtn outline" onclick="sendPrompt('Help me write a professional outreach message for Mishaal Mustazhar applying to the atomcamp tech internship')">Draft outreach ↗</button>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-text">mishaal mustazhar · itu lahore · 2026 · atomcamp</span>
+  <div class="footer-right">
+    <div class="footer-leaf"></div>
+    <div class="footer-petal"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const canvas = document.getElementById('pond');
+const ctx = canvas.getContext('2d');
+let W, H, t = 0;
+function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+let ripples = [];
+document.addEventListener('mousemove', e => {
+  if(Math.random() > 0.96) ripples.push({x:e.clientX,y:e.clientY,r:0,a:0.45});
+});
+
+function draw(){
+  ctx.clearRect(0,0,W,H); t += 0.007;
+  for(let i=0;i<7;i++){
+    const y = H*0.1 + i*(H*0.13) + Math.sin(t+i*0.9)*16;
+    ctx.beginPath(); ctx.moveTo(0,y);
+    for(let x=0;x<=W;x+=4) ctx.lineTo(x, y+Math.sin(x*0.011+t+i)*( 5+Math.sin(t*0.5+i)*3));
+    ctx.strokeStyle=`rgba(16,86,102,${0.035+i*0.004})`; ctx.lineWidth=1; ctx.stroke();
+  }
+  const pads=[
+    {x:W*0.06,y:H*0.15,r:30},{x:W*0.9,y:H*0.1,r:24},
+    {x:W*0.78,y:H*0.62,r:34},{x:W*0.1,y:H*0.75,r:28},
+    {x:W*0.93,y:H*0.45,r:20},{x:W*0.48,y:H*0.9,r:26},
+    {x:W*0.35,y:H*0.3,r:18},
+  ];
+  pads.forEach((p,i)=>{
+    const w=Math.sin(t*0.7+i*1.4)*4;
+    ctx.save(); ctx.translate(p.x+w, p.y+w*0.4);
+    ctx.beginPath(); ctx.arc(0,0,p.r,0.25,Math.PI*2);
+    ctx.fillStyle='rgba(10,51,35,0.1)'; ctx.fill();
+    ctx.strokeStyle='rgba(131,153,88,0.25)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-p.r);
+    ctx.strokeStyle='rgba(10,51,35,0.12)'; ctx.lineWidth=0.8; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,-p.r*0.12,p.r*0.24,0,Math.PI*2);
+    ctx.fillStyle=`rgba(211,150,140,${0.22+Math.sin(t+i)*0.07})`; ctx.fill();
+    ctx.restore();
+  });
+  ripples=ripples.filter(r=>r.a>0.01);
+  ripples.forEach(r=>{r.r+=1.8;r.a*=0.94;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(16,86,102,${r.a*0.35})`;ctx.lineWidth=1;ctx.stroke();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+const pc=document.getElementById('particles');
+['#839958','#D3968C','#105666','#0A3323','#F7F4D5','#D3968C','#839958'].forEach((c,i)=>{
+  const el=document.createElement('div');
+  el.className='particle';
+  const s=3+Math.random()*5;
+  el.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${5+Math.random()*35}%;background:${c};animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*10}s;`;
+  pc.appendChild(el);
+});
+for(let i=0;i<15;i++){
+  const el=document.createElement('div');
+  el.className='particle';
+  const s=2+Math.random()*4;
+  const cols=['#839958','#D3968C','#105666','#0A3323'];
+  el.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*50}%;background:${cols[i%4]};animation-duration:${5+Math.random()*12}s;animation-delay:${Math.random()*12}s;`;
+  pc.appendChild(el);
+}
+</script>
+</body>
+</html>
